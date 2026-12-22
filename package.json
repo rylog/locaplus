@@ -11,7 +11,8 @@
     "lint:fix": "next lint --fix .",
     "validate-messages": "npx @lingual/i18n-check@latest --source fr --locales messages -u src/",
     "generate-types": "payload generate:types",
-    "generate-types:watch": "payload generate:types --watch"
+    "generate-types:watch": "payload generate:types --watch",
+    "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
     "@azure/msal-node": "^7.0.0",
