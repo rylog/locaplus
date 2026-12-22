@@ -1,28 +1,24 @@
-import { FlatCompat } from '@eslint/eslintrc';
-import pluginJs from '@eslint/js';
-import eslintConfigPrettier from 'eslint-config-prettier';
-import eslintPluginPrettier from 'eslint-plugin-prettier';
+import js from '@eslint/js';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import pluginReact from 'eslint-plugin-react';
 import pluginReactHooks from 'eslint-plugin-react-hooks';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import globals from 'globals';
-import { dirname } from 'path';
 import tseslint from 'typescript-eslint';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
 
 const eslintConfig = [
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
   {
     ignores: ['src/app/(payload)/admin/**'],
   },
+  ...nextVitals,
+  ...nextTs,
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  pluginReact.configs.flat.recommended,
+  pluginReactHooks.configs.flat.recommended,
+  eslintPluginPrettierRecommended,
   {
     files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
     languageOptions: {
@@ -35,24 +31,15 @@ const eslintConfig = [
     },
     plugins: {
       'simple-import-sort': simpleImportSort,
-      prettier: eslintPluginPrettier,
-      'react-hooks': pluginReactHooks,
     },
     rules: {
-      ...pluginJs.configs.recommended.rules,
-      ...tseslint.configs.recommended.rules,
-      ...pluginReact.configs.flat.recommended.rules,
-      ...pluginReactHooks.configs.recommended.rules,
-
-      //we use TS eslint rule
+      // TypeScript handles unused vars
       'no-unused-vars': 'off',
 
       // React
       'react/react-in-jsx-scope': 'off',
 
       // Prettier
-      ...eslintConfigPrettier.rules,
-      ...eslintPluginPrettierRecommended.rules,
       'prettier/prettier': 'warn',
 
       // Import sorting
@@ -60,10 +47,7 @@ const eslintConfig = [
       'simple-import-sort/exports': 'error',
 
       // Next.js
-      '@next/next/no-async-client-component': 'warn', // Warn if missing "use client"
-      // React Hooks
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
+      '@next/next/no-async-client-component': 'warn',
     },
   },
 ];
