@@ -26,8 +26,7 @@ export const POST = async (req: NextRequest) => {
     const rawBody = await req.text(); // Get raw JSON as a string
     const sanitizedBody = cleanInput(rawBody); // Sanitize entire JSON string
     const quoteRequest = JSON.parse(sanitizedBody) as
-      | QuoteRequest
-      | TempoQuoteRequest; // Parse into an object
+      QuoteRequest | TempoQuoteRequest; // Parse into an object
     const locaplusEmail = process.env.LOCAPLUS_EMAIL;
 
     const { reCaptchaToken, recipient, language } = quoteRequest;
