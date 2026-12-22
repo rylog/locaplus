@@ -11,10 +11,11 @@
     "lint:fix": "next lint --fix .",
     "validate-messages": "npx @lingual/i18n-check@latest --source fr --locales messages -u src/",
     "generate-types": "payload generate:types",
-    "generate-types:watch": "payload generate:types --watch"
+    "generate-types:watch": "payload generate:types --watch",
+    "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
-    "@azure/msal-node": "^5.0.0",
+    "@azure/msal-node": "^7.0.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@headlessui/react": "^2.2.0",
