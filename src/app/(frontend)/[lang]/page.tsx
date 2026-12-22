@@ -17,7 +17,7 @@ export default async function Home({
     limit: 100,
     depth: 2,
     locale: lang, // or dynamic
-    sort: '-_order'
+    sort: '-_order',
   });
 
   // Reversed until I fix the sorting in Payload CMS

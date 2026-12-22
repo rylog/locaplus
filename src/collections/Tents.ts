@@ -9,7 +9,7 @@ export const Tents: CollectionConfig = {
   },
   defaultSort: 'order',
   fields: [
-        {
+    {
       name: 'order',
       type: 'number',
       required: false,
