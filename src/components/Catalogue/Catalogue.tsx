@@ -35,7 +35,7 @@ export const Catalogue: React.FC<CatalogueProps> = ({ items, categories }) => {
   // Group items by category id
   const groupedByCategoryId: { [key: string]: CatalogueItem[] } = {};
   filteredItems.forEach((item) => {
-    let categoryId = '';
+    let categoryId;
     if (typeof item.category === 'string') categoryId = item.category;
     else if (item.category && 'id' in item.category)
       categoryId = item.category.id;
